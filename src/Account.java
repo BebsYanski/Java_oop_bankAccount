@@ -22,7 +22,7 @@ public abstract class Account {
         if (amount > 0) {
             balance += amount;
             // Add transaction to history
-            transactionHistory.add(new Transaction("Deposit", amount));
+            transactionHistory.add(new Transaction(TransactionType.DEPOSIT, amount, "Deposit"));
         }
     }
 
@@ -30,7 +30,7 @@ public abstract class Account {
         if (amount > 0 && amount <= balance) {
             balance -= amount;
             // Add transaction to history
-            transactionHistory.add(new Transaction("Withdrawal", amount));
+            transactionHistory.add(new Transaction(TransactionType.WITHDRAWAL, amount, "Withdrawal"));
         }
     }
 
@@ -39,7 +39,7 @@ public abstract class Account {
             this.withdraw(amount);
             toAccount.deposit(amount);
             // Add transaction to history
-            transactionHistory.add(new Transaction("Transfer to " + toAccount.getAccountNumber(), amount));
+            transactionHistory.add(new Transaction(TransactionType.TRANSFER, amount, "Transfer to " + toAccount.getAccountNumber()));
         }
     }
 

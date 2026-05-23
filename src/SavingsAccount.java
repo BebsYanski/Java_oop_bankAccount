@@ -1,7 +1,7 @@
 public class SavingsAccount extends Account{
     private double interestRate;
-    public SavingsAccount(String accountNumber, String accountHolderName, Customer customer, double balance) {
-        super(accountNumber, accountHolderName, balance, customer);
+    public SavingsAccount(Customer customer, double balance) {
+        super(java.util.UUID.randomUUID().toString(), customer.getName(), balance, customer);
         this.interestRate = 4.5; // Default interest rate
     }
     public double getInterestRate() {

@@ -1,9 +1,9 @@
 public class CurrentAccount extends Account{
     private double overdraftLimit;
 
-    public CurrentAccount(String accountNumber, String accountHolderName, Customer customer, double balance, double overdraftLimit) {
-        super(accountNumber, accountHolderName, balance, customer);
-        this.overdraftLimit = overdraftLimit;
+    public CurrentAccount(Customer customer, double balance) {
+        super(java.util.UUID.randomUUID().toString(), customer.getName(), balance, customer);
+        this.overdraftLimit = 2000.0; // Default overdraft limit
     }
 
     public double getOverdraftLimit() {
